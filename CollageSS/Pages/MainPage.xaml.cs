@@ -1,0 +1,48 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+
+namespace CollageSS.Pages
+{
+    /// <summary>
+    /// Логика взаимодействия для MainPage.xaml
+    /// </summary>
+    public partial class MainPage : Page
+    {
+        public MainPage()
+        {
+            InitializeComponent();
+        }
+
+        private void btnStudents_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new StudentsPage());
+        }
+
+        private void btnSchedule_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new SchedulePage());
+        }
+
+        private void btnLibrary_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new LibraryPage());
+        }
+
+        private void btnGrade_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new GradePage());
+        }
+    }
+}

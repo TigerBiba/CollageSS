@@ -1,0 +1,1315 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище CollageSSModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="ClassroomEquipments">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ClassroomId" Type="bigint" Nullable="false" />
+          <Property Name="EquipmentId" Type="bigint" Nullable="false" />
+          <Property Name="Count" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Classrooms">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="bigint" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Durations" Type="int" />
+          <Property Name="ClassroomTypeId" Type="bigint" />
+        </EntityType>
+        <EntityType Name="ClassroomTypes">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Curriculums">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SpecialityId" Type="bigint" Nullable="false" />
+          <Property Name="DisciplinesId" Type="bigint" Nullable="false" />
+          <Property Name="Hours" Type="int" Nullable="false" />
+          <Property Name="Semestr" Type="numeric" Precision="1" Scale="0" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Disciplines">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="EducationForms">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Equipment">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Grade">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="StudentId" Type="bigint" Nullable="false" />
+          <Property Name="DisciplineId" Type="bigint" Nullable="false" />
+          <Property Name="AverageRating" Type="numeric" Precision="3" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="GroupStudents">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="GroupId" Type="bigint" Nullable="false" />
+          <Property Name="StudentId" Type="bigint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="LibraryItem">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Available" Type="numeric" Precision="1" Scale="0" Nullable="false" />
+        </EntityType>
+        <EntityType Name="LibraryLoad">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ItemId" Type="bigint" Nullable="false" />
+          <Property Name="StudentId" Type="bigint" Nullable="false" />
+          <Property Name="StartDate" Type="date" Nullable="false" />
+          <Property Name="EndDate" Type="date" />
+        </EntityType>
+        <EntityType Name="MovementsLog">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="StudentId" Type="bigint" Nullable="false" />
+          <Property Name="OldGroup" Type="bigint" />
+          <Property Name="NewGroup" Type="bigint" />
+          <Property Name="Description" Type="varchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="Qualifications">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Schedule">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="GroupId" Type="bigint" Nullable="false" />
+          <Property Name="DisciplineId" Type="bigint" Nullable="false" />
+          <Property Name="TeacherId" Type="bigint" Nullable="false" />
+          <Property Name="ClassroomId" Type="bigint" Nullable="false" />
+          <Property Name="StartTime" Type="datetime" Nullable="false" />
+          <Property Name="EndTime" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Speciality">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StudyDuration" Type="numeric" Precision="1" Scale="0" Nullable="false" />
+          <Property Name="QualificationId" Type="bigint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Students">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FirstName" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="LastName" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="MiddleName" Type="varchar" MaxLength="50" />
+          <Property Name="BirthDate" Type="datetime" Nullable="false" />
+          <Property Name="EducationFormId" Type="bigint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="StudyGroup">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SpecialityId" Type="bigint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="Teachers">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FirstName" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="LastName" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="MiddleName" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <Association Name="FK_ClassroomEquipments_Classrooms">
+          <End Role="Classrooms" Type="Self.Classrooms" Multiplicity="1" />
+          <End Role="ClassroomEquipments" Type="Self.ClassroomEquipments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Classrooms">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ClassroomEquipments">
+              <PropertyRef Name="ClassroomId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ClassroomEquipments_Equipment">
+          <End Role="Equipment" Type="Self.Equipment" Multiplicity="1" />
+          <End Role="ClassroomEquipments" Type="Self.ClassroomEquipments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Equipment">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ClassroomEquipments">
+              <PropertyRef Name="EquipmentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Classrooms_ClassroomTypes">
+          <End Role="ClassroomTypes" Type="Self.ClassroomTypes" Multiplicity="0..1" />
+          <End Role="Classrooms" Type="Self.Classrooms" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ClassroomTypes">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Classrooms">
+              <PropertyRef Name="ClassroomTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Curriculums_Disciplines">
+          <End Role="Disciplines" Type="Self.Disciplines" Multiplicity="1" />
+          <End Role="Curriculums" Type="Self.Curriculums" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Disciplines">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Curriculums">
+              <PropertyRef Name="DisciplinesId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Curriculums_Speciality">
+          <End Role="Speciality" Type="Self.Speciality" Multiplicity="1" />
+          <End Role="Curriculums" Type="Self.Curriculums" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Speciality">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Curriculums">
+              <PropertyRef Name="SpecialityId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Grade_Disciplines">
+          <End Role="Disciplines" Type="Self.Disciplines" Multiplicity="1" />
+          <End Role="Grade" Type="Self.Grade" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Disciplines">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Grade">
+              <PropertyRef Name="DisciplineId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Grade_Students">
+          <End Role="Students" Type="Self.Students" Multiplicity="1" />
+          <End Role="Grade" Type="Self.Grade" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Students">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Grade">
+              <PropertyRef Name="StudentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GroupStudents_Students">
+          <End Role="Students" Type="Self.Students" Multiplicity="1" />
+          <End Role="GroupStudents" Type="Self.GroupStudents" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Students">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="GroupStudents">
+              <PropertyRef Name="StudentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GroupStudents_StudyGroup">
+          <End Role="StudyGroup" Type="Self.StudyGroup" Multiplicity="1" />
+          <End Role="GroupStudents" Type="Self.GroupStudents" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="StudyGroup">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="GroupStudents">
+              <PropertyRef Name="GroupId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LibraryLoad_LibraryItem">
+          <End Role="LibraryItem" Type="Self.LibraryItem" Multiplicity="1" />
+          <End Role="LibraryLoad" Type="Self.LibraryLoad" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LibraryItem">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="LibraryLoad">
+              <PropertyRef Name="ItemId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LibraryLoad_Students">
+          <End Role="Students" Type="Self.Students" Multiplicity="1" />
+          <End Role="LibraryLoad" Type="Self.LibraryLoad" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Students">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="LibraryLoad">
+              <PropertyRef Name="StudentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MovementsLog_GroupStudents">
+          <End Role="GroupStudents" Type="Self.GroupStudents" Multiplicity="0..1" />
+          <End Role="MovementsLog" Type="Self.MovementsLog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GroupStudents">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="MovementsLog">
+              <PropertyRef Name="OldGroup" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MovementsLog_GroupStudents1">
+          <End Role="GroupStudents" Type="Self.GroupStudents" Multiplicity="0..1" />
+          <End Role="MovementsLog" Type="Self.MovementsLog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GroupStudents">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="MovementsLog">
+              <PropertyRef Name="NewGroup" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MovementsLog_Students">
+          <End Role="Students" Type="Self.Students" Multiplicity="1" />
+          <End Role="MovementsLog" Type="Self.MovementsLog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Students">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="MovementsLog">
+              <PropertyRef Name="StudentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Schedule_Classrooms">
+          <End Role="Classrooms" Type="Self.Classrooms" Multiplicity="1" />
+          <End Role="Schedule" Type="Self.Schedule" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Classrooms">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Schedule">
+              <PropertyRef Name="ClassroomId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Schedule_Disciplines">
+          <End Role="Disciplines" Type="Self.Disciplines" Multiplicity="1" />
+          <End Role="Schedule" Type="Self.Schedule" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Disciplines">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Schedule">
+              <PropertyRef Name="DisciplineId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Schedule_StudyGroup">
+          <End Role="StudyGroup" Type="Self.StudyGroup" Multiplicity="1" />
+          <End Role="Schedule" Type="Self.Schedule" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="StudyGroup">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Schedule">
+              <PropertyRef Name="GroupId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Schedule_Teachers">
+          <End Role="Teachers" Type="Self.Teachers" Multiplicity="1" />
+          <End Role="Schedule" Type="Self.Schedule" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Teachers">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Schedule">
+              <PropertyRef Name="TeacherId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Speciality_Qualifications">
+          <End Role="Qualifications" Type="Self.Qualifications" Multiplicity="1" />
+          <End Role="Speciality" Type="Self.Speciality" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Qualifications">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Speciality">
+              <PropertyRef Name="QualificationId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Students_EducationForms">
+          <End Role="EducationForms" Type="Self.EducationForms" Multiplicity="1" />
+          <End Role="Students" Type="Self.Students" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EducationForms">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Students">
+              <PropertyRef Name="EducationFormId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_StudyGroup_Speciality">
+          <End Role="Speciality" Type="Self.Speciality" Multiplicity="1" />
+          <End Role="StudyGroup" Type="Self.StudyGroup" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Speciality">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="StudyGroup">
+              <PropertyRef Name="SpecialityId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище CollageSSModelContainer">
+          <EntitySet Name="ClassroomEquipments" EntityType="Self.ClassroomEquipments" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Classrooms" EntityType="Self.Classrooms" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ClassroomTypes" EntityType="Self.ClassroomTypes" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Curriculums" EntityType="Self.Curriculums" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Disciplines" EntityType="Self.Disciplines" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="EducationForms" EntityType="Self.EducationForms" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Equipment" EntityType="Self.Equipment" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Grade" EntityType="Self.Grade" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="GroupStudents" EntityType="Self.GroupStudents" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LibraryItem" EntityType="Self.LibraryItem" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LibraryLoad" EntityType="Self.LibraryLoad" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MovementsLog" EntityType="Self.MovementsLog" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Qualifications" EntityType="Self.Qualifications" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Schedule" EntityType="Self.Schedule" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Speciality" EntityType="Self.Speciality" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Students" EntityType="Self.Students" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="StudyGroup" EntityType="Self.StudyGroup" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Teachers" EntityType="Self.Teachers" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_ClassroomEquipments_Classrooms" Association="Self.FK_ClassroomEquipments_Classrooms">
+            <End Role="Classrooms" EntitySet="Classrooms" />
+            <End Role="ClassroomEquipments" EntitySet="ClassroomEquipments" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ClassroomEquipments_Equipment" Association="Self.FK_ClassroomEquipments_Equipment">
+            <End Role="Equipment" EntitySet="Equipment" />
+            <End Role="ClassroomEquipments" EntitySet="ClassroomEquipments" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Classrooms_ClassroomTypes" Association="Self.FK_Classrooms_ClassroomTypes">
+            <End Role="ClassroomTypes" EntitySet="ClassroomTypes" />
+            <End Role="Classrooms" EntitySet="Classrooms" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Curriculums_Disciplines" Association="Self.FK_Curriculums_Disciplines">
+            <End Role="Disciplines" EntitySet="Disciplines" />
+            <End Role="Curriculums" EntitySet="Curriculums" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Curriculums_Speciality" Association="Self.FK_Curriculums_Speciality">
+            <End Role="Speciality" EntitySet="Speciality" />
+            <End Role="Curriculums" EntitySet="Curriculums" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Grade_Disciplines" Association="Self.FK_Grade_Disciplines">
+            <End Role="Disciplines" EntitySet="Disciplines" />
+            <End Role="Grade" EntitySet="Grade" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Grade_Students" Association="Self.FK_Grade_Students">
+            <End Role="Students" EntitySet="Students" />
+            <End Role="Grade" EntitySet="Grade" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GroupStudents_Students" Association="Self.FK_GroupStudents_Students">
+            <End Role="Students" EntitySet="Students" />
+            <End Role="GroupStudents" EntitySet="GroupStudents" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GroupStudents_StudyGroup" Association="Self.FK_GroupStudents_StudyGroup">
+            <End Role="StudyGroup" EntitySet="StudyGroup" />
+            <End Role="GroupStudents" EntitySet="GroupStudents" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LibraryLoad_LibraryItem" Association="Self.FK_LibraryLoad_LibraryItem">
+            <End Role="LibraryItem" EntitySet="LibraryItem" />
+            <End Role="LibraryLoad" EntitySet="LibraryLoad" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LibraryLoad_Students" Association="Self.FK_LibraryLoad_Students">
+            <End Role="Students" EntitySet="Students" />
+            <End Role="LibraryLoad" EntitySet="LibraryLoad" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MovementsLog_GroupStudents" Association="Self.FK_MovementsLog_GroupStudents">
+            <End Role="GroupStudents" EntitySet="GroupStudents" />
+            <End Role="MovementsLog" EntitySet="MovementsLog" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MovementsLog_GroupStudents1" Association="Self.FK_MovementsLog_GroupStudents1">
+            <End Role="GroupStudents" EntitySet="GroupStudents" />
+            <End Role="MovementsLog" EntitySet="MovementsLog" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MovementsLog_Students" Association="Self.FK_MovementsLog_Students">
+            <End Role="Students" EntitySet="Students" />
+            <End Role="MovementsLog" EntitySet="MovementsLog" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Schedule_Classrooms" Association="Self.FK_Schedule_Classrooms">
+            <End Role="Classrooms" EntitySet="Classrooms" />
+            <End Role="Schedule" EntitySet="Schedule" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Schedule_Disciplines" Association="Self.FK_Schedule_Disciplines">
+            <End Role="Disciplines" EntitySet="Disciplines" />
+            <End Role="Schedule" EntitySet="Schedule" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Schedule_StudyGroup" Association="Self.FK_Schedule_StudyGroup">
+            <End Role="StudyGroup" EntitySet="StudyGroup" />
+            <End Role="Schedule" EntitySet="Schedule" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Schedule_Teachers" Association="Self.FK_Schedule_Teachers">
+            <End Role="Teachers" EntitySet="Teachers" />
+            <End Role="Schedule" EntitySet="Schedule" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Speciality_Qualifications" Association="Self.FK_Speciality_Qualifications">
+            <End Role="Qualifications" EntitySet="Qualifications" />
+            <End Role="Speciality" EntitySet="Speciality" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Students_EducationForms" Association="Self.FK_Students_EducationForms">
+            <End Role="EducationForms" EntitySet="EducationForms" />
+            <End Role="Students" EntitySet="Students" />
+          </AssociationSet>
+          <AssociationSet Name="FK_StudyGroup_Speciality" Association="Self.FK_StudyGroup_Speciality">
+            <End Role="Speciality" EntitySet="Speciality" />
+            <End Role="StudyGroup" EntitySet="StudyGroup" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="CollageSSModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="ClassroomEquipments">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ClassroomId" Type="Int64" Nullable="false" />
+          <Property Name="EquipmentId" Type="Int64" Nullable="false" />
+          <Property Name="Count" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Classrooms" Relationship="Self.FK_ClassroomEquipments_Classrooms" FromRole="ClassroomEquipments" ToRole="Classrooms" />
+          <NavigationProperty Name="Equipment" Relationship="Self.FK_ClassroomEquipments_Equipment" FromRole="ClassroomEquipments" ToRole="Equipment" />
+        </EntityType>
+        <EntityType Name="Classrooms">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int64" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Durations" Type="Int32" />
+          <Property Name="ClassroomTypeId" Type="Int64" />
+          <NavigationProperty Name="ClassroomEquipments" Relationship="Self.FK_ClassroomEquipments_Classrooms" FromRole="Classrooms" ToRole="ClassroomEquipments" />
+          <NavigationProperty Name="ClassroomTypes" Relationship="Self.FK_Classrooms_ClassroomTypes" FromRole="Classrooms" ToRole="ClassroomTypes" />
+          <NavigationProperty Name="Schedule" Relationship="Self.FK_Schedule_Classrooms" FromRole="Classrooms" ToRole="Schedule" />
+        </EntityType>
+        <EntityType Name="ClassroomTypes">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="Classrooms" Relationship="Self.FK_Classrooms_ClassroomTypes" FromRole="ClassroomTypes" ToRole="Classrooms" />
+        </EntityType>
+        <EntityType Name="Curriculums">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SpecialityId" Type="Int64" Nullable="false" />
+          <Property Name="DisciplinesId" Type="Int64" Nullable="false" />
+          <Property Name="Hours" Type="Int32" Nullable="false" />
+          <Property Name="Semestr" Type="Decimal" Precision="1" Scale="0" Nullable="false" />
+          <NavigationProperty Name="Disciplines" Relationship="Self.FK_Curriculums_Disciplines" FromRole="Curriculums" ToRole="Disciplines" />
+          <NavigationProperty Name="Speciality" Relationship="Self.FK_Curriculums_Speciality" FromRole="Curriculums" ToRole="Speciality" />
+        </EntityType>
+        <EntityType Name="Disciplines">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="Curriculums" Relationship="Self.FK_Curriculums_Disciplines" FromRole="Disciplines" ToRole="Curriculums" />
+          <NavigationProperty Name="Grade" Relationship="Self.FK_Grade_Disciplines" FromRole="Disciplines" ToRole="Grade" />
+          <NavigationProperty Name="Schedule" Relationship="Self.FK_Schedule_Disciplines" FromRole="Disciplines" ToRole="Schedule" />
+        </EntityType>
+        <EntityType Name="EducationForms">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="Students" Relationship="Self.FK_Students_EducationForms" FromRole="EducationForms" ToRole="Students" />
+        </EntityType>
+        <EntityType Name="Equipment">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="ClassroomEquipments" Relationship="Self.FK_ClassroomEquipments_Equipment" FromRole="Equipment" ToRole="ClassroomEquipments" />
+        </EntityType>
+        <EntityType Name="Grade">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="StudentId" Type="Int64" Nullable="false" />
+          <Property Name="DisciplineId" Type="Int64" Nullable="false" />
+          <Property Name="AverageRating" Type="Decimal" Precision="3" Scale="2" Nullable="false" />
+          <NavigationProperty Name="Disciplines" Relationship="Self.FK_Grade_Disciplines" FromRole="Grade" ToRole="Disciplines" />
+          <NavigationProperty Name="Students" Relationship="Self.FK_Grade_Students" FromRole="Grade" ToRole="Students" />
+        </EntityType>
+        <EntityType Name="GroupStudents">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GroupId" Type="Int64" Nullable="false" />
+          <Property Name="StudentId" Type="Int64" Nullable="false" />
+          <NavigationProperty Name="Students" Relationship="Self.FK_GroupStudents_Students" FromRole="GroupStudents" ToRole="Students" />
+          <NavigationProperty Name="StudyGroup" Relationship="Self.FK_GroupStudents_StudyGroup" FromRole="GroupStudents" ToRole="StudyGroup" />
+          <NavigationProperty Name="MovementsLog" Relationship="Self.FK_MovementsLog_GroupStudents" FromRole="GroupStudents" ToRole="MovementsLog" />
+          <NavigationProperty Name="MovementsLog1" Relationship="Self.FK_MovementsLog_GroupStudents1" FromRole="GroupStudents" ToRole="MovementsLog" />
+        </EntityType>
+        <EntityType Name="LibraryItem">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Available" Type="Decimal" Precision="1" Scale="0" Nullable="false" />
+          <NavigationProperty Name="LibraryLoad" Relationship="Self.FK_LibraryLoad_LibraryItem" FromRole="LibraryItem" ToRole="LibraryLoad" />
+        </EntityType>
+        <EntityType Name="LibraryLoad">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ItemId" Type="Int64" Nullable="false" />
+          <Property Name="StudentId" Type="Int64" Nullable="false" />
+          <Property Name="StartDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="EndDate" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="LibraryItem" Relationship="Self.FK_LibraryLoad_LibraryItem" FromRole="LibraryLoad" ToRole="LibraryItem" />
+          <NavigationProperty Name="Students" Relationship="Self.FK_LibraryLoad_Students" FromRole="LibraryLoad" ToRole="Students" />
+        </EntityType>
+        <EntityType Name="MovementsLog">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="StudentId" Type="Int64" Nullable="false" />
+          <Property Name="OldGroup" Type="Int64" />
+          <Property Name="NewGroup" Type="Int64" />
+          <Property Name="Description" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="GroupStudents" Relationship="Self.FK_MovementsLog_GroupStudents" FromRole="MovementsLog" ToRole="GroupStudents" />
+          <NavigationProperty Name="GroupStudents1" Relationship="Self.FK_MovementsLog_GroupStudents1" FromRole="MovementsLog" ToRole="GroupStudents" />
+          <NavigationProperty Name="Students" Relationship="Self.FK_MovementsLog_Students" FromRole="MovementsLog" ToRole="Students" />
+        </EntityType>
+        <EntityType Name="Qualifications">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="Speciality" Relationship="Self.FK_Speciality_Qualifications" FromRole="Qualifications" ToRole="Speciality" />
+        </EntityType>
+        <EntityType Name="Schedule">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GroupId" Type="Int64" Nullable="false" />
+          <Property Name="DisciplineId" Type="Int64" Nullable="false" />
+          <Property Name="TeacherId" Type="Int64" Nullable="false" />
+          <Property Name="ClassroomId" Type="Int64" Nullable="false" />
+          <Property Name="StartTime" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="EndTime" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="Classrooms" Relationship="Self.FK_Schedule_Classrooms" FromRole="Schedule" ToRole="Classrooms" />
+          <NavigationProperty Name="Disciplines" Relationship="Self.FK_Schedule_Disciplines" FromRole="Schedule" ToRole="Disciplines" />
+          <NavigationProperty Name="StudyGroup" Relationship="Self.FK_Schedule_StudyGroup" FromRole="Schedule" ToRole="StudyGroup" />
+          <NavigationProperty Name="Teachers" Relationship="Self.FK_Schedule_Teachers" FromRole="Schedule" ToRole="Teachers" />
+        </EntityType>
+        <EntityType Name="Speciality">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="StudyDuration" Type="Decimal" Precision="1" Scale="0" Nullable="false" />
+          <Property Name="QualificationId" Type="Int64" Nullable="false" />
+          <NavigationProperty Name="Curriculums" Relationship="Self.FK_Curriculums_Speciality" FromRole="Speciality" ToRole="Curriculums" />
+          <NavigationProperty Name="Qualifications" Relationship="Self.FK_Speciality_Qualifications" FromRole="Speciality" ToRole="Qualifications" />
+          <NavigationProperty Name="StudyGroup" Relationship="Self.FK_StudyGroup_Speciality" FromRole="Speciality" ToRole="StudyGroup" />
+        </EntityType>
+        <EntityType Name="Students">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FirstName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="MiddleName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="BirthDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="EducationFormId" Type="Int64" Nullable="false" />
+          <NavigationProperty Name="EducationForms" Relationship="Self.FK_Students_EducationForms" FromRole="Students" ToRole="EducationForms" />
+          <NavigationProperty Name="Grade" Relationship="Self.FK_Grade_Students" FromRole="Students" ToRole="Grade" />
+          <NavigationProperty Name="GroupStudents" Relationship="Self.FK_GroupStudents_Students" FromRole="Students" ToRole="GroupStudents" />
+          <NavigationProperty Name="LibraryLoad" Relationship="Self.FK_LibraryLoad_Students" FromRole="Students" ToRole="LibraryLoad" />
+          <NavigationProperty Name="MovementsLog" Relationship="Self.FK_MovementsLog_Students" FromRole="Students" ToRole="MovementsLog" />
+        </EntityType>
+        <EntityType Name="StudyGroup">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SpecialityId" Type="Int64" Nullable="false" />
+          <NavigationProperty Name="GroupStudents" Relationship="Self.FK_GroupStudents_StudyGroup" FromRole="StudyGroup" ToRole="GroupStudents" />
+          <NavigationProperty Name="Schedule" Relationship="Self.FK_Schedule_StudyGroup" FromRole="StudyGroup" ToRole="Schedule" />
+          <NavigationProperty Name="Speciality" Relationship="Self.FK_StudyGroup_Speciality" FromRole="StudyGroup" ToRole="Speciality" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="Teachers">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FirstName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="MiddleName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Schedule" Relationship="Self.FK_Schedule_Teachers" FromRole="Teachers" ToRole="Schedule" />
+        </EntityType>
+        <Association Name="FK_ClassroomEquipments_Classrooms">
+          <End Role="Classrooms" Type="Self.Classrooms" Multiplicity="1" />
+          <End Role="ClassroomEquipments" Type="Self.ClassroomEquipments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Classrooms">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ClassroomEquipments">
+              <PropertyRef Name="ClassroomId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ClassroomEquipments_Equipment">
+          <End Role="Equipment" Type="Self.Equipment" Multiplicity="1" />
+          <End Role="ClassroomEquipments" Type="Self.ClassroomEquipments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Equipment">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ClassroomEquipments">
+              <PropertyRef Name="EquipmentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Classrooms_ClassroomTypes">
+          <End Role="ClassroomTypes" Type="Self.ClassroomTypes" Multiplicity="0..1" />
+          <End Role="Classrooms" Type="Self.Classrooms" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ClassroomTypes">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Classrooms">
+              <PropertyRef Name="ClassroomTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Schedule_Classrooms">
+          <End Role="Classrooms" Type="Self.Classrooms" Multiplicity="1" />
+          <End Role="Schedule" Type="Self.Schedule" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Classrooms">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Schedule">
+              <PropertyRef Name="ClassroomId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Curriculums_Disciplines">
+          <End Role="Disciplines" Type="Self.Disciplines" Multiplicity="1" />
+          <End Role="Curriculums" Type="Self.Curriculums" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Disciplines">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Curriculums">
+              <PropertyRef Name="DisciplinesId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Curriculums_Speciality">
+          <End Role="Speciality" Type="Self.Speciality" Multiplicity="1" />
+          <End Role="Curriculums" Type="Self.Curriculums" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Speciality">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Curriculums">
+              <PropertyRef Name="SpecialityId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Grade_Disciplines">
+          <End Role="Disciplines" Type="Self.Disciplines" Multiplicity="1" />
+          <End Role="Grade" Type="Self.Grade" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Disciplines">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Grade">
+              <PropertyRef Name="DisciplineId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Schedule_Disciplines">
+          <End Role="Disciplines" Type="Self.Disciplines" Multiplicity="1" />
+          <End Role="Schedule" Type="Self.Schedule" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Disciplines">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Schedule">
+              <PropertyRef Name="DisciplineId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Students_EducationForms">
+          <End Role="EducationForms" Type="Self.EducationForms" Multiplicity="1" />
+          <End Role="Students" Type="Self.Students" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EducationForms">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Students">
+              <PropertyRef Name="EducationFormId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Grade_Students">
+          <End Role="Students" Type="Self.Students" Multiplicity="1" />
+          <End Role="Grade" Type="Self.Grade" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Students">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Grade">
+              <PropertyRef Name="StudentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GroupStudents_Students">
+          <End Role="Students" Type="Self.Students" Multiplicity="1" />
+          <End Role="GroupStudents" Type="Self.GroupStudents" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Students">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="GroupStudents">
+              <PropertyRef Name="StudentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GroupStudents_StudyGroup">
+          <End Role="StudyGroup" Type="Self.StudyGroup" Multiplicity="1" />
+          <End Role="GroupStudents" Type="Self.GroupStudents" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="StudyGroup">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="GroupStudents">
+              <PropertyRef Name="GroupId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MovementsLog_GroupStudents">
+          <End Role="GroupStudents" Type="Self.GroupStudents" Multiplicity="0..1" />
+          <End Role="MovementsLog" Type="Self.MovementsLog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GroupStudents">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="MovementsLog">
+              <PropertyRef Name="OldGroup" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MovementsLog_GroupStudents1">
+          <End Role="GroupStudents" Type="Self.GroupStudents" Multiplicity="0..1" />
+          <End Role="MovementsLog" Type="Self.MovementsLog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GroupStudents">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="MovementsLog">
+              <PropertyRef Name="NewGroup" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LibraryLoad_LibraryItem">
+          <End Role="LibraryItem" Type="Self.LibraryItem" Multiplicity="1" />
+          <End Role="LibraryLoad" Type="Self.LibraryLoad" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LibraryItem">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="LibraryLoad">
+              <PropertyRef Name="ItemId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LibraryLoad_Students">
+          <End Role="Students" Type="Self.Students" Multiplicity="1" />
+          <End Role="LibraryLoad" Type="Self.LibraryLoad" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Students">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="LibraryLoad">
+              <PropertyRef Name="StudentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MovementsLog_Students">
+          <End Role="Students" Type="Self.Students" Multiplicity="1" />
+          <End Role="MovementsLog" Type="Self.MovementsLog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Students">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="MovementsLog">
+              <PropertyRef Name="StudentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Speciality_Qualifications">
+          <End Role="Qualifications" Type="Self.Qualifications" Multiplicity="1" />
+          <End Role="Speciality" Type="Self.Speciality" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Qualifications">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Speciality">
+              <PropertyRef Name="QualificationId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Schedule_StudyGroup">
+          <End Role="StudyGroup" Type="Self.StudyGroup" Multiplicity="1" />
+          <End Role="Schedule" Type="Self.Schedule" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="StudyGroup">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Schedule">
+              <PropertyRef Name="GroupId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Schedule_Teachers">
+          <End Role="Teachers" Type="Self.Teachers" Multiplicity="1" />
+          <End Role="Schedule" Type="Self.Schedule" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Teachers">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Schedule">
+              <PropertyRef Name="TeacherId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_StudyGroup_Speciality">
+          <End Role="Speciality" Type="Self.Speciality" Multiplicity="1" />
+          <End Role="StudyGroup" Type="Self.StudyGroup" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Speciality">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="StudyGroup">
+              <PropertyRef Name="SpecialityId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="CollageSSEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="ClassroomEquipments" EntityType="Self.ClassroomEquipments" />
+          <EntitySet Name="Classrooms" EntityType="Self.Classrooms" />
+          <EntitySet Name="ClassroomTypes" EntityType="Self.ClassroomTypes" />
+          <EntitySet Name="Curriculums" EntityType="Self.Curriculums" />
+          <EntitySet Name="Disciplines" EntityType="Self.Disciplines" />
+          <EntitySet Name="EducationForms" EntityType="Self.EducationForms" />
+          <EntitySet Name="Equipment" EntityType="Self.Equipment" />
+          <EntitySet Name="Grade" EntityType="Self.Grade" />
+          <EntitySet Name="GroupStudents" EntityType="Self.GroupStudents" />
+          <EntitySet Name="LibraryItem" EntityType="Self.LibraryItem" />
+          <EntitySet Name="LibraryLoad" EntityType="Self.LibraryLoad" />
+          <EntitySet Name="MovementsLog" EntityType="Self.MovementsLog" />
+          <EntitySet Name="Qualifications" EntityType="Self.Qualifications" />
+          <EntitySet Name="Schedule" EntityType="Self.Schedule" />
+          <EntitySet Name="Speciality" EntityType="Self.Speciality" />
+          <EntitySet Name="Students" EntityType="Self.Students" />
+          <EntitySet Name="StudyGroup" EntityType="Self.StudyGroup" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+          <EntitySet Name="Teachers" EntityType="Self.Teachers" />
+          <AssociationSet Name="FK_ClassroomEquipments_Classrooms" Association="Self.FK_ClassroomEquipments_Classrooms">
+            <End Role="Classrooms" EntitySet="Classrooms" />
+            <End Role="ClassroomEquipments" EntitySet="ClassroomEquipments" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ClassroomEquipments_Equipment" Association="Self.FK_ClassroomEquipments_Equipment">
+            <End Role="Equipment" EntitySet="Equipment" />
+            <End Role="ClassroomEquipments" EntitySet="ClassroomEquipments" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Classrooms_ClassroomTypes" Association="Self.FK_Classrooms_ClassroomTypes">
+            <End Role="ClassroomTypes" EntitySet="ClassroomTypes" />
+            <End Role="Classrooms" EntitySet="Classrooms" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Schedule_Classrooms" Association="Self.FK_Schedule_Classrooms">
+            <End Role="Classrooms" EntitySet="Classrooms" />
+            <End Role="Schedule" EntitySet="Schedule" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Curriculums_Disciplines" Association="Self.FK_Curriculums_Disciplines">
+            <End Role="Disciplines" EntitySet="Disciplines" />
+            <End Role="Curriculums" EntitySet="Curriculums" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Curriculums_Speciality" Association="Self.FK_Curriculums_Speciality">
+            <End Role="Speciality" EntitySet="Speciality" />
+            <End Role="Curriculums" EntitySet="Curriculums" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Grade_Disciplines" Association="Self.FK_Grade_Disciplines">
+            <End Role="Disciplines" EntitySet="Disciplines" />
+            <End Role="Grade" EntitySet="Grade" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Schedule_Disciplines" Association="Self.FK_Schedule_Disciplines">
+            <End Role="Disciplines" EntitySet="Disciplines" />
+            <End Role="Schedule" EntitySet="Schedule" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Students_EducationForms" Association="Self.FK_Students_EducationForms">
+            <End Role="EducationForms" EntitySet="EducationForms" />
+            <End Role="Students" EntitySet="Students" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Grade_Students" Association="Self.FK_Grade_Students">
+            <End Role="Students" EntitySet="Students" />
+            <End Role="Grade" EntitySet="Grade" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GroupStudents_Students" Association="Self.FK_GroupStudents_Students">
+            <End Role="Students" EntitySet="Students" />
+            <End Role="GroupStudents" EntitySet="GroupStudents" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GroupStudents_StudyGroup" Association="Self.FK_GroupStudents_StudyGroup">
+            <End Role="StudyGroup" EntitySet="StudyGroup" />
+            <End Role="GroupStudents" EntitySet="GroupStudents" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MovementsLog_GroupStudents" Association="Self.FK_MovementsLog_GroupStudents">
+            <End Role="GroupStudents" EntitySet="GroupStudents" />
+            <End Role="MovementsLog" EntitySet="MovementsLog" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MovementsLog_GroupStudents1" Association="Self.FK_MovementsLog_GroupStudents1">
+            <End Role="GroupStudents" EntitySet="GroupStudents" />
+            <End Role="MovementsLog" EntitySet="MovementsLog" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LibraryLoad_LibraryItem" Association="Self.FK_LibraryLoad_LibraryItem">
+            <End Role="LibraryItem" EntitySet="LibraryItem" />
+            <End Role="LibraryLoad" EntitySet="LibraryLoad" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LibraryLoad_Students" Association="Self.FK_LibraryLoad_Students">
+            <End Role="Students" EntitySet="Students" />
+            <End Role="LibraryLoad" EntitySet="LibraryLoad" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MovementsLog_Students" Association="Self.FK_MovementsLog_Students">
+            <End Role="Students" EntitySet="Students" />
+            <End Role="MovementsLog" EntitySet="MovementsLog" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Speciality_Qualifications" Association="Self.FK_Speciality_Qualifications">
+            <End Role="Qualifications" EntitySet="Qualifications" />
+            <End Role="Speciality" EntitySet="Speciality" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Schedule_StudyGroup" Association="Self.FK_Schedule_StudyGroup">
+            <End Role="StudyGroup" EntitySet="StudyGroup" />
+            <End Role="Schedule" EntitySet="Schedule" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Schedule_Teachers" Association="Self.FK_Schedule_Teachers">
+            <End Role="Teachers" EntitySet="Teachers" />
+            <End Role="Schedule" EntitySet="Schedule" />
+          </AssociationSet>
+          <AssociationSet Name="FK_StudyGroup_Speciality" Association="Self.FK_StudyGroup_Speciality">
+            <End Role="Speciality" EntitySet="Speciality" />
+            <End Role="StudyGroup" EntitySet="StudyGroup" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище CollageSSModelContainer" CdmEntityContainer="CollageSSEntities">
+          <EntitySetMapping Name="ClassroomEquipments">
+            <EntityTypeMapping TypeName="CollageSSModel.ClassroomEquipments">
+              <MappingFragment StoreEntitySet="ClassroomEquipments">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="ClassroomId" ColumnName="ClassroomId" />
+                <ScalarProperty Name="EquipmentId" ColumnName="EquipmentId" />
+                <ScalarProperty Name="Count" ColumnName="Count" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Classrooms">
+            <EntityTypeMapping TypeName="CollageSSModel.Classrooms">
+              <MappingFragment StoreEntitySet="Classrooms">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Durations" ColumnName="Durations" />
+                <ScalarProperty Name="ClassroomTypeId" ColumnName="ClassroomTypeId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ClassroomTypes">
+            <EntityTypeMapping TypeName="CollageSSModel.ClassroomTypes">
+              <MappingFragment StoreEntitySet="ClassroomTypes">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Curriculums">
+            <EntityTypeMapping TypeName="CollageSSModel.Curriculums">
+              <MappingFragment StoreEntitySet="Curriculums">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="SpecialityId" ColumnName="SpecialityId" />
+                <ScalarProperty Name="DisciplinesId" ColumnName="DisciplinesId" />
+                <ScalarProperty Name="Hours" ColumnName="Hours" />
+                <ScalarProperty Name="Semestr" ColumnName="Semestr" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Disciplines">
+            <EntityTypeMapping TypeName="CollageSSModel.Disciplines">
+              <MappingFragment StoreEntitySet="Disciplines">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EducationForms">
+            <EntityTypeMapping TypeName="CollageSSModel.EducationForms">
+              <MappingFragment StoreEntitySet="EducationForms">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Equipment">
+            <EntityTypeMapping TypeName="CollageSSModel.Equipment">
+              <MappingFragment StoreEntitySet="Equipment">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Grade">
+            <EntityTypeMapping TypeName="CollageSSModel.Grade">
+              <MappingFragment StoreEntitySet="Grade">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="StudentId" ColumnName="StudentId" />
+                <ScalarProperty Name="DisciplineId" ColumnName="DisciplineId" />
+                <ScalarProperty Name="AverageRating" ColumnName="AverageRating" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GroupStudents">
+            <EntityTypeMapping TypeName="CollageSSModel.GroupStudents">
+              <MappingFragment StoreEntitySet="GroupStudents">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="GroupId" ColumnName="GroupId" />
+                <ScalarProperty Name="StudentId" ColumnName="StudentId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LibraryItem">
+            <EntityTypeMapping TypeName="CollageSSModel.LibraryItem">
+              <MappingFragment StoreEntitySet="LibraryItem">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Available" ColumnName="Available" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LibraryLoad">
+            <EntityTypeMapping TypeName="CollageSSModel.LibraryLoad">
+              <MappingFragment StoreEntitySet="LibraryLoad">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="ItemId" ColumnName="ItemId" />
+                <ScalarProperty Name="StudentId" ColumnName="StudentId" />
+                <ScalarProperty Name="StartDate" ColumnName="StartDate" />
+                <ScalarProperty Name="EndDate" ColumnName="EndDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MovementsLog">
+            <EntityTypeMapping TypeName="CollageSSModel.MovementsLog">
+              <MappingFragment StoreEntitySet="MovementsLog">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="StudentId" ColumnName="StudentId" />
+                <ScalarProperty Name="OldGroup" ColumnName="OldGroup" />
+                <ScalarProperty Name="NewGroup" ColumnName="NewGroup" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Qualifications">
+            <EntityTypeMapping TypeName="CollageSSModel.Qualifications">
+              <MappingFragment StoreEntitySet="Qualifications">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Schedule">
+            <EntityTypeMapping TypeName="CollageSSModel.Schedule">
+              <MappingFragment StoreEntitySet="Schedule">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="GroupId" ColumnName="GroupId" />
+                <ScalarProperty Name="DisciplineId" ColumnName="DisciplineId" />
+                <ScalarProperty Name="TeacherId" ColumnName="TeacherId" />
+                <ScalarProperty Name="ClassroomId" ColumnName="ClassroomId" />
+                <ScalarProperty Name="StartTime" ColumnName="StartTime" />
+                <ScalarProperty Name="EndTime" ColumnName="EndTime" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Speciality">
+            <EntityTypeMapping TypeName="CollageSSModel.Speciality">
+              <MappingFragment StoreEntitySet="Speciality">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="StudyDuration" ColumnName="StudyDuration" />
+                <ScalarProperty Name="QualificationId" ColumnName="QualificationId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Students">
+            <EntityTypeMapping TypeName="CollageSSModel.Students">
+              <MappingFragment StoreEntitySet="Students">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="MiddleName" ColumnName="MiddleName" />
+                <ScalarProperty Name="BirthDate" ColumnName="BirthDate" />
+                <ScalarProperty Name="EducationFormId" ColumnName="EducationFormId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="StudyGroup">
+            <EntityTypeMapping TypeName="CollageSSModel.StudyGroup">
+              <MappingFragment StoreEntitySet="StudyGroup">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="SpecialityId" ColumnName="SpecialityId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="CollageSSModel.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Teachers">
+            <EntityTypeMapping TypeName="CollageSSModel.Teachers">
+              <MappingFragment StoreEntitySet="Teachers">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="MiddleName" ColumnName="MiddleName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

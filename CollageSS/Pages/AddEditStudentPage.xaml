@@ -1,0 +1,46 @@
+﻿<Page x:Class="CollageSS.Pages.AddEditStudentPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:CollageSS.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="550" d:DesignWidth="800"
+      Title="AddEditStudentPage">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="200"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Orientation="Vertical" Grid.Column="1" HorizontalAlignment="Center">
+            <TextBlock Text="Студент" HorizontalAlignment="Center"/>
+
+            <TextBlock Text="Фамилия" HorizontalAlignment="Center"/>
+            <TextBox x:Name="tbFirstName"/>
+
+            <TextBlock Text="Имя" HorizontalAlignment="Center"/>
+            <TextBox x:Name="tbLasttName"/>
+
+            <TextBlock Text="Отчество" HorizontalAlignment="Center"/>
+            <TextBox x:Name="tbMiddleName"/>
+
+            <TextBlock Text="Дата рождения" HorizontalAlignment="Center"/>
+            <DatePicker x:Name="dpBirthDate"/>
+
+            <TextBlock Text="Форма обучения" HorizontalAlignment="Center"/>
+            <ComboBox x:Name="cmbStudyForm">
+                <ComboBoxItem Content="Очка"/>
+                <ComboBoxItem Content="Заочка"/>
+            </ComboBox>
+
+            <TextBlock Text="Группа" HorizontalAlignment="Center"/>
+            <ComboBox x:Name="cmbGroup"/>
+
+            <Button x:Name="btnAdd" Content="Создать" Click="btnAdd_Click"  Visibility="Hidden"/>
+            <Button x:Name="btnUpdate" Content="Изменить" Click="btnUpdate_Click"  Visibility="Hidden"/>
+        </StackPanel>
+    </Grid>
+</Page>
